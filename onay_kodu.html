@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Secure Onay Ekranı | Hayal Müzik</title>
+    <style>
+        /* CSS Stilleri (Önceki Sayfalarla Uyumlu ve Modern Görünüm) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e9ecef;
+        }
+
+        .page-layout {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        /* HEADER */
+        .header-row {
+            background-color: #007bff;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .header-cell {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+        }
+        .header-cell h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        /* MAIN - Formun Beyaz Kartı */
+        .main-cell {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .confirmation-box {
+            max-width: 450px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .confirmation-box h2 {
+            color: #d9534f; /* Kırmızı ton - Güvenlik uyarısı hissi verir */
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        /* Onay Kodu Input Stili */
+        .code-input {
+            width: 80%; /* Inputun genişliğini ayarlar */
+            padding: 15px;
+            font-size: 1.5em;
+            text-align: center;
+            letter-spacing: 5px; /* Kodu ayırır */
+            border: 2px solid #007bff;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        /* Buton Stili (Onaylama) */
+        .confirm-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #5cb85c; /* Yeşil ton - Onay hissi verir */
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .confirm-button:hover {
+            background-color: #4cae4c;
+        }
+
+        /* FOOTER */
+        .footer-row {
+            background-color: #343a40;
+            color: #adb5bd;
+            text-align: center;
+        }
+        .footer-cell {
+            padding: 15px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <table class="page-layout">
+        <tbody>
+            
+            <tr class="header-row">
+                <td **colspan="2"** class="header-cell"> 
+                    <h1>Hayal Müzik - 3D Secure</h1> 
+                </td>
+            </tr>
+
+            <tr class="main-row">
+                <td **colspan="2"** class="main-cell">
+                    
+                    <table class="confirmation-box">
+                        <tr>
+                            <th **colspan="2"** style="text-align: center;">
+                                <h2>⚠️ Güvenlik Onayı Gerekiyor</h2>
+                            </th>
+                        </tr>
+                        <tr>
+                            <td **colspan="2"** style="padding-bottom: 20px; color: #555;">
+                                <p>Bankanıza kayıtlı cep telefonunuza gönderilen 6 haneli güvenlik kodunu giriniz.</p>
+                                <p><strong>Tutar: <span id="gosterilen-tutar">Yükleniyor...</span></strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td **colspan="2"** style="text-align: center;">
+                                <form action="odeme_basarili.html" method="GET">
+                                    <input type="text" id="security_code" name="code" class="code-input" placeholder="XXXXXX" maxlength="6" required>
+                                    
+                                    <button type="submit" class="confirm-button">Kodu Onayla ve Ödemeyi Tamamla</button> 
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td **colspan="2"** style="padding-top: 20px; font-size: 0.9em; color: #888;">
+                                Kod gelmedi mi? Lütfen 60 saniye bekleyin.
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <tr class="footer-row">
+                <td **colspan="2"** class="footer-cell">
+                    <p>İşlem, bankanızın güvenlik altyapısı ile korunmaktadır.</p>
+                    <p>&copy; 2025 Hayal Müzik</p>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. ADIM: Hafızaya kaydedilen tutarı çekiyoruz
+        const kaydedilenTutar = localStorage.getItem('odenecekTutar');
+        const tutarElementi = document.getElementById('gosterilen-tutar');
+
+        if (kaydedilenTutar && tutarElementi) {
+            // Sepette ve Ödeme sayfasında görünen metni direkt buraya yansıtıyoruz
+            tutarElementi.textContent = kaydedilenTutar;
+        } else if (tutarElementi) {
+            // Eğer bir hata varsa kullanıcıyı bilgilendir
+            tutarElementi.textContent = "HATA: Tutar Alınamadı";
+            tutarElementi.style.color = 'red';
+        }
+    });
+</script>
+</body>
+</html>

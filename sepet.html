@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="logo.jpg" type="image/jpg">
+    <title>Alışveriş Sepeti | Hayal Müzik</title>
+    <style>
+        /* GENEL STİLLER */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; color: #333; }
+        
+        /* HEADER (Diğer sayfalarınla uyumlu) */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1100; 
+            background-color: #000; display: flex; align-items: center; 
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); padding: 5px 20px;
+        }
+        header h1 { margin: 0; color: white; font-size: 2.5em; cursor: pointer; }
+        header a { text-decoration: none; }
+
+        /* SEPET KONTEYNER */
+        .main-container { max-width: 1000px; margin: 120px auto 50px; padding: 20px; }
+        .cart-wrapper { display: flex; gap: 30px; flex-wrap: wrap; }
+        
+        /* SEPET LİSTESİ */
+        .cart-items { flex: 2; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .cart-item { 
+            display: flex; align-items: center; justify-content: space-between; 
+            padding: 20px 0; border-bottom: 1px solid #eee; 
+        }
+        .cart-item:last-child { border-bottom: none; }
+        .item-info { flex: 2; }
+        .item-name { font-weight: bold; font-size: 1.1em; margin-bottom: 5px; }
+        .item-price { color: #FF4500; font-weight: bold; }
+        .remove-btn { 
+            background: #ffeded; color: #d9534f; border: none; padding: 8px 12px; 
+            border-radius: 6px; cursor: pointer; transition: 0.3s; font-size: 0.9em;
+        }
+        .remove-btn:hover { background: #d9534f; color: white; }
+
+        /* SİPARİŞ ÖZETİ (SAĞ PANEL) */
+        .cart-summary { 
+            flex: 1; background: white; border-radius: 12px; padding: 25px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); height: fit-content;
+            position: sticky; top: 100px;
+        }
+        .summary-title { font-size: 1.4em; font-weight: bold; margin-bottom: 20px; border-bottom: 2px solid #f4f7f6; padding-bottom: 10px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 1.1em; }
+        .total-price { font-size: 1.6em; color: #28a745; font-weight: bold; }
+
+        /* BUTONLAR */
+        .btn-complete { 
+            width: 100%; background: #28a745; color: white; border: none; padding: 15px; 
+            border-radius: 8px; font-size: 1.1em; font-weight: bold; cursor: pointer; 
+            transition: 0.3s; margin-top: 20px;
+        }
+        .btn-complete:hover { background: #218838; transform: translateY(-2px); }
+        .btn-continue { 
+            display: block; text-align: center; margin-top: 15px; color: #007bff; 
+            text-decoration: none; font-size: 0.95em; 
+        }
+        .btn-continue:hover { text-decoration: underline; }
+
+        /* BOŞ SEPET DURUMU */
+        .empty-cart-msg { text-align: center; padding: 50px; }
+        .empty-cart-msg h3 { color: #888; }
+
+        /*SEPET ARTIŞ */
+        .quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+.q-btn {
+    background: #eee;
+    border: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.q-btn:hover { background: #ddd; }
+.item-count { font-weight: bold; min-width: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html"><h1>Hayal Müzik</h1></a>
+    </header>
+
+    <main class="main-container">
+        <div class="cart-wrapper">
+            <div class="cart-items">
+                <h2 style="margin-top:0">🛒 Sepetim</h2>
+                <div id="cart-list">
+                    </div>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-title">Sipariş Özeti</div>
+                <div class="summary-row">
+                    <span>Ara Toplam</span>
+                    <span id="subtotal">0 TL</span>
+                </div>
+                <div class="summary-row">
+                    <span>Kargo</span>
+                    <span style="color: #28a745;">Ücretsiz</span>
+                </div>
+                <hr>
+                <div class="summary-row">
+                    <strong>Toplam</strong>
+                    <strong class="total-price" id="total-price">0 TL</strong>
+                </div>
+                <button class="btn-complete" onclick="checkout()">Alışverişi Tamamla</button>
+                <a href="index.html" class="btn-continue">← Alışverişe Devam Et</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Sayfa yüklendiğinde sepeti kontrol et
+        document.addEventListener('DOMContentLoaded', () => {
+            checkUrlParameters();
+            renderCart();
+        });
+
+        // 1. URL'den gelen veriyi yakala ve LocalStorage'a ekle
+        function checkUrlParameters() {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('urun');
+            const price = params.get('fiyat');
+
+            if (name && price) {
+                let cart = JSON.parse(localStorage.getItem('hayalSepet')) || [];
+                // Yeni ürünü listeye ekle
+                cart.push({ id: Date.now(), name: name, price: parseFloat(price) });
+                localStorage.setItem('hayalSepet', JSON.stringify(cart));
+                
+                // URL'yi temizle (sayfa yenilendiğinde aynı ürün tekrar eklenmesin)
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+
+        // 2. Sepeti Ekrana Bas
+        function renderCart() {
+            const cartList = document.getElementById('cart-list');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('total-price');
+            let cart = JSON.parse(localStorage.getItem('hayalSepet')) || [];
+
+            if (cart.length === 0) {
+                cartList.innerHTML = `
+                    <div class="empty-cart-msg">
+                        <h3>Sepetiniz şu an boş.</h3>
+                        <p>Enstrümanlarımızı incelemek için anasayfaya dönebilirsiniz.</p>
+                    </div>`;
+                subtotalEl.innerText = "0 TL";
+                totalEl.innerText = "0 TL";
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                html += `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <div class="item-name">${item.name.replace(/-/g, ' ')}</div>
+                            <div class="item-price">${item.price.toLocaleString('tr-TR')} TL</div>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem(${item.id})">Sil</button>
+                    </div>
+                `;
+                total += item.price;
+            });
+
+            cartList.innerHTML = html;
+            subtotalEl.innerText = total.toLocaleString('tr-TR') + " TL";
+            totalEl.innerText = total.toLocaleString('tr-TR') + " TL";
+        }
+
+        // 3. Ürün Silme
+        function removeItem(id) {
+            let cart = JSON.parse(localStorage.getItem('hayalSepet')) || [];
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('hayalSepet', JSON.stringify(cart));
+            renderCart();
+        }
+
+        // 4. Ödemeye Geçiş
+    function checkout() {
+    let cart = JSON.parse(localStorage.getItem('hayalSepet')) || [];
+    
+    if(cart.length === 0) {
+        alert("Sepetiniz boş!");
+    } else {
+        // 1. Ekrandaki toplam fiyatı (ID: total-price olan yerden) çekiyoruz
+        const toplamFiyat = document.getElementById('total-price').innerText;
+        
+        // 2. Bu fiyatı 'odenecekTutar' ismiyle tarayıcı hafızasına kaydediyoruz
+        localStorage.setItem('odenecekTutar', toplamFiyat);
+        
+        // 3. Şimdi ödeme sayfasına gidebiliriz
+        window.location.href = 'satin_al.html';
+    }
+}
+        // 1. URL'den gelen veriyi yakala ve Adet mantığıyla ekle
+function checkUrlParameters() {
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('urun');
+    const price = params.get('fiyat');
+
+    if (name && price) {
+        let cart = JSON.parse(localStorage.getItem('hayalSepet')) || [];
+        
+        // Ürün zaten sepette var mı kontrol et
+        const existingItem = cart.find(item => item.name === name);
+        
+        if (existingItem) {
+            existingItem.quantity += 1; // Varsa adedi artır
+        } else {
+            cart.push({ 
+                id: Date.now(), 
+                name: name, 
+                price: parseFloat(price), 
+                quantity: 1 // Yoksa yeni ekle ve adedi 1 yap
+            });
+        }
+        
+        localStorage.setItem('hayalSepet', JSON.stringify(cart));
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+}
+
+// 2. Sepeti Ekrana Bas (Adet Kontrolleriyle Birlikte)
+function renderCart() {
+    const cartList = document.getElementById('cart-list');
+    const subtotalEl = document.getElementById('subtotal');
+    const totalEl = document.getElementById('total-price');
+    let cart = JSON.parse(localStorage.getItem('hayalSepet')) || [];
+
+    if (cart.length === 0) {
+        cartList.innerHTML = `<div class="empty-cart-msg"><h3>Sepetiniz boş.</h3></div>`;
+        subtotalEl.innerText = "0 TL";
+        totalEl.innerText = "0 TL";
+        return;
+    }
+
+    let html = '';
+    let total = 0;
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        
+        html += `
+            <div class="cart-item">
+                <div class="item-info">
+                    <div class="item-name">${item.name.replace(/-/g, ' ')}</div>
+                    <div class="item-price">${item.price.toLocaleString('tr-TR')} TL</div>
+                </div>
+                
+                <div class="quantity-controls">
+                    <button class="q-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                    <span class="item-count">${item.quantity}</span>
+                    <button class="q-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                </div>
+
+                <div style="font-weight:bold; min-width:100px; text-align:right;">
+                    ${itemTotal.toLocaleString('tr-TR')} TL
+                </div>
+                <button class="remove-btn" onclick="removeItem(${item.id})">Sil</button>
+            </div>
+        `;
+    });
+
+    cartList.innerHTML = html;
+    subtotalEl.innerText = total.toLocaleString('tr-TR') + " TL";
+    totalEl.innerText = total.toLocaleString('tr-TR') + " TL";
+}
+
+// 3. Adet Güncelleme Fonksiyonu
+function updateQuantity(id, change) {
+    let cart = JSON.parse(localStorage.getItem('hayalSepet')) || [];
+    const item = cart.find(i => i.id === id);
+    
+    if (item) {
+        item.quantity += change;
+        // Adet 1'in altına düşerse ürünü sil
+        if (item.quantity <= 0) {
+            cart = cart.filter(i => i.id !== id);
+        }
+    }
+    
+    localStorage.setItem('hayalSepet', JSON.stringify(cart));
+    renderCart();
+}
+    </script>
+</body>
+</html>

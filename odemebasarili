@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödeme Başarılı | Hayal Müzik</title>
+    <style>
+        h2:hover {
+            transform: scale(1.1);
+            color: #4CAF50; 
+            cursor: pointer; 
+        }
+    </style>
+    </style> 
+</head>
+<body>
+    <header>
+        <h1>İşlem Tamamlandı</h1>
+    </header>
+
+    <main>
+        <section style="text-align: center; padding: 50px;">
+            <h2>🎉 Siparişiniz Oluşturuldu!</h2>
+            <p>Bu bir HTML dersi projesidir. Gerçek bir ödeme işlemi yapılmamıştır.</p>
+            <p>Enstrümanınızın kısa sürede kargoya verilmesi planlanmaktadır.</p>
+            
+            <br>
+            <a href="./index.html">Alışverişe Devam Et (Ana Sayfa)</a>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Hayal Müzik</p>
+    </footer>
+</body>
+</html>

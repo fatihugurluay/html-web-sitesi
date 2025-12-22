@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="logo.jpg" type="image/jpg">
+    <title>Sipariş Başarılı | Hayal Müzik</title>
+
+    <style>
+        /* ========================================= */
+        /* GENEL VE ARKA PLAN STİLLERİ                 */
+        /* ========================================= */
+        body {
+            /* Arka plan resminiz varsa, buraya eklenecektir */
+            background-image: url('odeme_basarili_arkaplan.jpg'); 
+            background-repeat: no-repeat;
+            background-size: cover; 
+            background-attachment: fixed; 
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            /* Arkaplan resmi yoksa, rengi belirleyin */
+            background-color: #f4f7f6; 
+        }
+
+        /* Tüm içeriği ortalamak için ana konteyner */
+        .success-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.95); /* Hafif şeffaf beyaz kutu */
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Başlıklar */
+        .success-container h1 {
+            color: #28a745; /* Yeşil - Başarı rengi */
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .success-container h2 {
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            font-size: 1.5em;
+        }
+
+        /* ========================================= */
+        /* TABLO VE BİLGİ KUTULARI STİLLERİ          */
+        /* ========================================= */
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .info-table th, .info-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .info-table th {
+            background-color: #f8f8f8;
+            font-weight: 600;
+            color: #555;
+            width: 40%;
+        }
+
+        /* Önemli Not Kutusu */
+        .note-box {
+            background-color: #fff3cd; /* Sarımsı arka plan */
+            color: #856404; /* Koyu sarı metin */
+            border: 1px solid #ffeeba;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 25px;
+            font-size: 1em;
+        }
+        
+        /* Buton Stili */
+        .main-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .main-button:hover {
+            background-color: #0056b3;
+            transform: scale(1.02);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        
+        <header style="text-align: center;">
+            <h1 style="color: #28a745;">✅ İşlem Tamamlandı</h1>
+            <p style="color: #28a745; font-size: 1.2em; font-weight: 600;">Siparişiniz başarıyla oluşturulmuştur! Teşekkür ederiz.</p>
+        </header>
+
+        <main>
+            
+            <h2>📦 Sipariş ve Kargo Bilgileri</h2>
+            
+            <table class="info-table">
+                <tbody>
+                    <tr>
+                        <th>Sipariş Numarası</th>
+                        <td>#20251214-4936859 (Örnek)</td>
+                    </tr>
+                    <tr>
+                        <th>Sipariş Durumu</th>
+                        <td style="color: #28a745; font-weight: bold;">ONAYLANDI</td>
+                    </tr>
+                    <tr>
+                        <th>Gönderici Firma</th>
+                        <td>Hayal Müzik</td>
+                    </tr>
+                    <tr>
+                        <th>Kargo Şirketi</th>
+                        <td>UPS Cargo</td>
+                    </tr>
+                    <tr>
+                        <th>Tahmini Gönderim Zamanı</th>
+                        <td>Salı veya Cuma günü (Sipariş tarihine göre)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>⚠️ Önemli Notlar</h2>
+
+            <div class="note-box">
+                <ul>
+                    <li>Faturanız ve Garanti Belgeniz ürün kutusu içeriğinde mevcuttur. Lütfen kontrol ediniz.</li>
+                    <li>Siparişiniz ile ilgili her türlü sorunuz için Anasayfa'da bulunan İletişim Numaramızdan (595 493 6859) bize ulaşabilirsiniz.</li>
+                    <li>Kargo takip numaranız, kargo firmasına teslimat yapıldıktan sonra e-posta ile gönderilecektir.</li>
+                </ul>
+            </div>
+            
+            <section style="text-align: center;">
+                <a href="./index.html" class="main-button">Alışverişe Devam Et (Ana Sayfa)</a>
+            </section>
+
+        </main>
+        
+        <footer>
+            <p style="text-align: center; font-size: 0.9em; color: #aaa; margin-top: 30px;">
+                © 2025 Hayal Müzik. Güzel günlerde kullanmanız dileğiyle.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

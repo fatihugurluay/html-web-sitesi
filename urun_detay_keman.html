@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="logo.jpg" type="image/jpg">
+    <title>Kremona SV-175 Premier Keman İncelemesi | Hayal Müzik</title> 
+    <style>
+        /* ========================================= */
+        /* MODAL (TAM EKRAN GÖRSEL BÜYÜTME) STİLLERİ */
+        /* ========================================= */
+        .resim-buyutucu { display: block; cursor: zoom-in; }
+        .modal-window {
+            visibility: hidden; opacity: 0; position: fixed;
+            top: 0; right: 0; bottom: 0; left: 0; z-index: 9999;
+            background: rgba(0, 0, 0, 0.9); transition: all 0.3s;
+        }
+        .modal-window:target { visibility: visible; opacity: 1; }
+        .modal-window > div {
+            width: 90%; max-width: 900px; position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            padding: 10px; background: transparent;
+        }
+        .modal-window > div img { width: 100%; height: auto; display: block; border-radius: 5px; }
+        .modal-close-btn {
+            color: #fff; background-color: #d9534f; line-height: 25px;
+            position: absolute; right: -12px; top: -12px; text-align: center;
+            width: 30px; height: 30px; text-decoration: none; font-weight: bold;
+            border-radius: 50%; box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ========================================= */
+        /* GENEL VE DETAY STİLLERİ                   */
+        /* ========================================= */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1100; 
+            background-color: #000000; display: flex; align-items: center; 
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); padding: 5px 20px;
+        }
+        header h1 { margin: 0; color: white; font-size: 2.5em; flex-shrink: 0; padding-right: 30px; }
+        header nav th a { text-decoration: none; color: white; padding: 8px 15px; display: block; }
+        header nav th a:hover { background-color: #555; border-radius: 4px; }
+        body main { padding-top: 80px; background-color: #f8f8f8; font-family: sans-serif; }
+
+        .detay-container {
+            display: flex; max-width: 1200px; margin: 20px auto;
+            padding: 20px; background-color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .urun-gorsel { flex: 1; padding-right: 30px; }
+        .urun-ozellikler { flex: 2; }
+        .urun-gorsel img { max-width: 100%; height: auto; border-radius: 5px; }
+        .fiyat { color: #FF4500; font-size: 2em; margin-top: 10px; }
+
+        /* TEKNİK TABLO STİLİ (DEAN GİBİ) */
+        .specs-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .specs-table th, .specs-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .specs-table th { background-color: #f4f4f4; color: #333; }
+
+        .sepete-ekle-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #ff4b2b 0%, #ff416c 100%); 
+            color: white; border: none; padding: 16px 35px;
+            font-size: 1.1em; font-weight: 700; text-transform: uppercase;
+            border-radius: 50px; cursor: pointer; transition: all 0.3s ease;
+            text-decoration: none; margin-top: 20px;
+        }
+        .sepete-ekle-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 75, 43, 0.5); }
+    </style>
+    <link rel="icon" href="logo.png" type="image/png">
+</head>
+<body>
+    <header>
+        <a href="index.html" style="text-decoration: none; color: white;">
+            <h1 style="cursor: pointer;">Hayal Müzik</h1>
+        </a>
+        <nav style="flex-grow: 1;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <tbody>
+                    <tr>
+                        <th style="padding: 0; border: none;"><a href="./index.html">🏠 Anasayfa</a></th>
+                        <th style="padding: 0; border: none;"><a href="telli_calgilar.html">🎸 Telli Çalgılar</a></th>
+                        <th style="padding: 0; border: none;"><a href="klavyeler.html">🎹 Klavyeler</a></th>
+                        <th style="padding: 0; border: none;"><a href="yayli.html" style="background-color: #dc3545; color: white;">🎻 Yaylı Çalgılar</a></th>
+                        <th style="padding: 0; border: none;"><a href="iletisim.html">📞 İletişim</a></th>
+                    </tr>
+                </tbody>
+            </table>
+        </nav>
+    </header>
+
+    <main>
+        <div class="detay-container">
+            <div class="urun-gorsel">
+                <h2>Kremona SV-175 Premier</h2>
+                
+                <a href="#modal-resim" class="resim-buyutucu">
+                    <img src="keman_1.jpg" alt="Kremona SV-175 Keman">
+                </a>
+                
+                <p class="fiyat">18.500,00 TL</p>
+                
+                <a href="sepet.html?urun=Kremona-SV175-Keman&fiyat=18500" class="sepete-ekle-btn">
+                    <span>🛒</span> Sepete Ekle
+                </a>
+            </div>
+
+            <div class="urun-ozellikler">
+                <h3>Ürün Açıklaması</h3>
+                <p>Kremona SV-175 Premier Keman Seti, yeni başlayanlar ve orta seviye öğrenciler için tasarlanmış en popüler modellerden biridir. Avrupa ağaçlarından el işçiliği ile üretilen bu keman, zengin ve parlak tınısıyla dikkat çeker. Paket içeriğinde taşıma çantası, reçine ve yay ile birlikte gelmektedir.</p>
+
+                <h3>🎻 Teknik Özellikler Tablosu</h3>
+                <table class="specs-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2">Genel Bakış</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>**Model**</td>
+                            <td>Kremona SV-175 Premier Student Violin</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">**Gövde Yapısı**</td> 
+                            <td>**Üst Kapak:** Masif Ladin (Solid Spruce)</td>
+                        </tr>
+                        <tr>
+                            <td>**Arka ve Yanlar:** Masif Akçaağaç (Solid Maple)</td>
+                        </tr>
+                        <tr>
+                            <td>**Cila:** El Sürümü Vernik (Antik Stil)</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">**Aksamlar**</td> 
+                            <td>**Klavye & Burgular:** Hakiki Abanoz (Ebony)</td>
+                        </tr>
+                        <tr>
+                            <td>**Fikstür:** 4 İnce Ayarlı Karbon Kuyruk</td>
+                        </tr>
+                        <tr>
+                            <td>**Paket İçeriği**</td>
+                            <td>Ahşap Yay, Deluxe Hard Case, Fransız Reçine</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align: center; background-color: #fcf8e3;">**Not:** Tüm kemanlarımız usta lüthierlerimiz tarafından köprü ve eşik ayarları yapılarak gönderilir.</td> 
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal-resim" class="modal-window">
+        <div>
+            <a href="#" title="Kapat" class="modal-close-btn">X</a>
+            <img src="keman_1.jpg" alt="Büyük Keman Resmi">
+        </div>
+    </div>
+
+    <footer>
+        <p style="text-align: center; color: #333; padding: 20px;">&copy; 2025 Hayal Müzik. Tüm Hakları Saklıdır.</p>
+    </footer>
+</body>
+</html>

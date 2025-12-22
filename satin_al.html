@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="logo.jpg" type="image/jpg">
+    <title>Ödeme Yap | Hayal Müzik</title>
+    <style>
+        /* CSS Stilleri (Senin kodunla tamamen aynı tutuldu) */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #e9ecef; }
+        .page-layout { width: 100%; border-collapse: collapse; }
+        .header-row { background-color: #000; color: white; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); }
+        .header-cell { padding: 15px 20px; display: flex; align-items: center; }
+        .header-cell h1 { margin: 0; font-size: 1.8em; flex-shrink: 0; padding-right: 30px; }
+        .header-cell nav table { width: 100%; text-align: right; }
+        .header-cell nav th a { text-decoration: none; color: white; padding: 8px 15px; display: inline-block; transition: background-color 0.3s; }
+        .header-cell nav th a:hover { background-color: #333; border-radius: 4px; }
+        .main-cell { padding: 60px 20px; text-align: center; }
+        .form-table-container { max-width: 450px; margin: 0 auto; background-color: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); }
+        .form-table-container h2 { color: #333; font-weight: 600; }
+        
+        /* Ödeme Tutarını Gösterme Alanı (Senin Stilin) */
+        .tutar-bilgisi {
+            background-color: #d4edda; /* Sepetten gelen fiyat olduğu için yeşilimsi yapıldı */
+            color: #155724; 
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 1.2em;
+            border: 1px solid #c3e6cb;
+        }
+
+        .card-details-table { width: 100%; border-collapse: collapse; margin-top: 20px; text-align: left; }
+        .card-details-table th { width: 40%; padding: 12px 0; color: #555; font-weight: 400; }
+        .card-details-table td { width: 60%; padding: 12px 0; }
+        .card-details-table input { width: 100%; padding: 12px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; }
+        .complete-button { width: 100%; padding: 15px; background-color: #28a745; color: white; border: none; cursor: pointer; border-radius: 6px; font-size: 1.1em; font-weight: bold; margin-top: 20px; transition: 0.3s; }
+        .complete-button:hover { background-color: #218838; }
+        fieldset { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        legend { color: #007bff; font-weight: bold; padding: 0 10px; }
+        .footer-row { background-color: #343a40; color: #adb5bd; text-align: center; }
+        .footer-cell { padding: 15px 20px; }
+    </style>
+</head>
+<body>
+
+    <table class="page-layout">
+        <tbody>
+            <tr class="header-row">
+                <td colspan="2" class="header-cell"> 
+                    <h1>Güvenli Ödeme Ekranı</h1> 
+                    <nav>
+                        <table style="width: auto; margin-left: auto;"> 
+                            <tr>
+                                <th style="border: none;">
+                                    <a href="./sepet.html">Sepete Geri Dön</a>
+                                </th>
+                            </tr>
+                        </table>
+                    </nav>
+                </td>
+            </tr>
+
+            <tr class="main-row">
+                <td colspan="2" class="main-cell">
+                    <table class="form-table-container">
+                        <tr>
+                            <td colspan="2">
+                                <h2 style="margin-bottom: 5px;">💳 Ödeme Bilgileri</h2>
+                                <div class="tutar-bilgisi">
+                                    Ödenecek Toplam: <span id="gosterilen-tutar">Yükleniyor...</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <form id="payment-form" style="width: 100%;">
+                                    <fieldset>
+                                        <legend>Kart Bilgileri</legend>
+                                        <table class="card-details-table">
+                                            <tr>
+                                                <th><label for="kart_numarasi">Kart Numarası:</label></th>
+                                                <td><input type="text" id="kart_numarasi" placeholder="16 Haneli Numara" required maxlength="16" minlength="16"></td>
+                                            </tr>
+                                            <tr>
+                                                <th><label for="kart_isim">Kart Üzerindeki İsim:</label></th>
+                                                <td><input type="text" id="kart_isim" placeholder="Ad Soyad" required></td>
+                                            </tr>
+                                            <tr>
+                                                <th><label for="skt">Son Kullanma (AA/YY):</label></th>
+                                                <td><input type="text" id="skt" placeholder="MM/YY" required maxlength="5"></td>
+                                            </tr>
+                                            <tr>
+                                                <th><label for="cvv">CVV:</label></th>
+                                                <td><input type="text" id="cvv" placeholder="XXX" required maxlength="3"></td>
+                                            </tr>
+                                        </table>
+                                    </fieldset>
+                                    <button type="submit" class="complete-button">Ödeme İşlemini Başlat</button> 
+                                </form>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <tr class="footer-row">
+                <td colspan="2" class="footer-cell">
+                    <p>Ödeme işlemleriniz SSL sertifikası ile korunmaktadır.</p>
+                    <p>&copy; 2025 Hayal Müzik</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. ADIM: Sepette hafızaya attığımız fiyatı çekiyoruz
+        const sepetFiyati = localStorage.getItem('odenecekTutar');
+        const tutarElementi = document.getElementById('gosterilen-tutar');
+        const form = document.getElementById('payment-form');
+
+        if (sepetFiyati) {
+            // Fiyatı ekrana yazdır (Örn: "119.467,00 TL")
+            tutarElementi.textContent = sepetFiyati;
+        } else {
+            // Eğer sepette fiyat yoksa uyarı ver ve geri gönder
+            alert("Sepet bilgisi bulunamadı!");
+            window.location.href = "sepet.html";
+        }
+
+        // 2. ADIM: Form Gönderildiğinde
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Sayfanın yenilenmesini engelle
+
+            // Kart kontrolleri vs. yapıldığını varsayıyoruz
+            // Fiyat bilgisini onay koduna taşımak için LocalStorage'da tutmaya devam ediyoruz
+            
+            // Onay kodu sayfasına yönlendir
+            window.location.href = 'onay_kodu.html';
+        });
+    });
+</script>
+</body>
+</html>
